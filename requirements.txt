@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+torchxrayvision
+opencv-python-headless
+pillow
+numpy
+onnxruntime
+timm
+albumentations
+transformers
+accelerate
+safetensors
+huggingface_hub
+fastapi
+uvicorn
+python-multipart
+pymupdf
+python-dotenv
+httpx

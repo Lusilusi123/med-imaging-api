@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment (5+ GB, rebuild with: uv venv .venv && install requirements)
+.venv/
+venv/
+
+# Model weights (too large for GitHub; see README for download commands)
+models/
+models_candidates/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Third-party clones
+third_party/
+
+# Build outputs
+build/
+dist/
+AI_Doctor.exe
+*.spec.bak
+
+# Paddle / HF caches
+.paddlex/
+.cache/
+
+# Editor
+.vscode/
+.idea/
