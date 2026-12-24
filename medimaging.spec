@@ -128,8 +128,8 @@ pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
     [],
+    exclude_binaries=True,  # onedir: keep binaries OUT of the exe (COLLECT puts them in _internal)
     name="MedImagingAPI",
     debug=False,
     bootloader_ignore_signals=False,

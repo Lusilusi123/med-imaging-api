@@ -1001,8 +1001,11 @@ def gui_index():
 if __name__ == "__main__":
     import uvicorn
 
+    # Pass the app OBJECT, not the "server:app" string: in a frozen exe the
+    # entry script is compiled as __main__, so re-importing "server" fails
+    # ("Could not import module 'server'").
     uvicorn.run(
-        "server:app",
+        app,
         host="127.0.0.1",
         port=int(os.getenv("MEDIMAGING_PORT", "8000")),
         log_level="info",

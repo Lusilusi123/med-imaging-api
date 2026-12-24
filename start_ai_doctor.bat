@@ -1,22 +1,25 @@
 @echo off
 REM ---------------------------------------------------------------
-REM Workaround launcher for AI_Doctor.exe
+REM AI Doctor launcher
 REM
-REM The models bundled INSIDE the .exe are packaged incorrectly
-REM (files nested inside themselves), so model lookups fail with
-REM HTTP 503 "Service Unavailable". This launcher points the exe at
-REM the real, working model folders next to this script instead.
+REM Starts the freshly built AI Doctor app (all 3 new models
+REM integrated: TorchXRayVision, MONAI BraTS, PaddleOCR).
+REM Models are loaded from the folders next to the exe.
 REM
-REM Double-click this file to start the app.
+REM Double-click this file to start the app, then open:
+REM     http://127.0.0.1:8000
 REM ---------------------------------------------------------------
 setlocal
 set "HERE=%~dp0"
+set "APP=%HEREdist\MedImagingAPI\MedImagingAPI.exe"
 
-set "MEDIMAGING_MODELS_DIR=%HERE%models"
-set "MEDIMAGING_CANDIDATES_DIR=%HERE%models_candidates"
-set "MEDIMAGING_LAB_MODEL_DIR=%HERE%models\lab_qwen3_vl_4b"
-set "MEDIMAGING_PRELOAD=0"
+if not exist "%APP%" (
+    echo [ERROR] App not found: "%APP%"
+    echo Run the build first:  .venv\Scripts\pyinstaller.exe medimaging.spec
+    pause
+    exit /b 1
+)
 
-echo Starting AI Doctor with models from: %HERE%
-start "" "%HERE%AI_Doctor.exe"
+echo Starting AI Doctor...
+start "" "%APP%"
 endlocal
