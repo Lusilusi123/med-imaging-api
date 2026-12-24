@@ -78,6 +78,24 @@ try:
 except Exception:
     pass
 
+# kernels ships python_depends.json as package data; without it the frozen
+# exe raises FileNotFoundError("Cannot load dependency data, is `kernels`
+# correctly installed?") at import time (observed as HTTP 503 on /v1/analyze).
+try:
+    from PyInstaller.utils.hooks import collect_data_files
+    datas += collect_data_files("kernels")
+except Exception:
+    pass
+
+# transformers uses a lazy _LazyModule loader, so PyInstaller's static
+# analysis misses submodules reached only via __getattr__ (observed in the
+# frozen exe: cannot import AutoModelForImageTextToText). Collect them all.
+try:
+    from PyInstaller.utils.hooks import collect_submodules
+    TRANSFORMERS_SUBMODULES = collect_submodules("transformers")
+except Exception:
+    TRANSFORMERS_SUBMODULES = []
+
 a = Analysis(
     ["server.py"],
     pathex=[str(ROOT)],
@@ -91,6 +109,7 @@ a = Analysis(
         "torchvision",
         "torchxrayvision",
         "transformers",
+        "kernels",
         "timm",
         "albumentations",
         "cv2",
@@ -112,7 +131,7 @@ a = Analysis(
         "skimage",
         "scipy",
         "pandas",
-    ],
+    ] + TRANSFORMERS_SUBMODULES,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
